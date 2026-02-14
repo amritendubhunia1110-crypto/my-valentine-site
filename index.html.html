@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day!</title>
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap');
+
+        :root {
+            --primary: #ff4d6d;
+            --bg: #fff0f3;
+            --text: #590d22;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* HEART CURSOR */
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'  width='40' height='48' viewport='0 0 100 100' style='fill:black;font-size:24px;'><text y='50%'>❤️</text></svg>") 16 0, auto;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            z-index: 10; 
+        }
+
+        /* --- SPARKLE EFFECT --- */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatAndFade 1s linear forwards;
+            font-size: 20px;
+            z-index: 9999;
+        }
+
+        @keyframes floatAndFade {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(0, 50px) scale(0.5); opacity: 0; }
+        }
+
+        /* --- SCREEN MANAGEMENT --- */
+        .screen {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.8s ease-in-out;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 77, 109, 0.15);
+            min-height: 300px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen.active {
+            display: flex; /* Flex ensures vertical centering */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .disclaimer-text {
+            text-align: left;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #ffccd5;
+            width: 80%;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 10px;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #d62f52;
+        }
+
+        /* Nav Buttons for Friends */
+        .nav-btn {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .nav-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        #error-msg {
+            color: red;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        #hint-box {
+            display: none;
+            margin-top: 15px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .big-link-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+
+        <div id="screen-disclaimer" class="screen active">
+            <h1>A Little Note...</h1>
+            <div class="disclaimer-text">
+                <p>My dear friends,</p>
+                <p>Everything you’re about to see comes from my personal perspective. It’s perfectly fine if you see things differently.</p>
+                <p>I may not be the best at expressing or writing, but I gathered the courage to try something new for the very first time. Please be kind with any imperfections.</p>
+                <p>I’m still learning coding and did my best. If anything goes wrong, I’m truly sorry.</p>
+                <p>Love you guys ❤️<br>Let’s enjoy this journey together.</p>
+            </div>
+            <button onclick="startExperience()">I Understand, Let's Go!</button>
+        </div>
+        
+        <div id="screen-welcome" class="screen">
+            <h1>Happy Valentine's Day!</h1>
+            <p>Welcome to the crew's special page.</p>
+            <p>❤️</p>
+            <button onclick="nextScreen('screen-welcome', 'screen-login')">Enter</button>
+        </div>
+
+        <div id="screen-login" class="screen">
+            <h1>Restricted Area 🔒</h1>
+            <p>Enter the secret code to proceed.</p>
+            
+            <input type="text" id="password-input" placeholder="Enter password..." />
+            <br>
+            <button onclick="checkPassword()">Unlock</button>
+            <p id="error-msg">Wrong password! Try again.</p>
+            <div id="hint-box"><strong>Hint:</strong> group name 👀</div>
+        </div>
+
+        <div id="screen-intro" class="screen">
+            <h1>The Squad ❤️</h1>
+            <p>I wrote a little something for each of you.</p>
+            <button onclick="nextScreen('screen-intro', 'friend-1')">Start Reading ➡️</button>
+        </div>
+
+        <div id="friend-1" class="screen">
+            <h2>Puranjit Chakraborty</h2>
+            <p>hamare group ka founding member,
+
+aur woh pehla trio jahan se sab shuru hua —
+
+main (Amritendu), Sanandam, aur tu.
+
+Tu shuru se hi thoda door rehta tha,
+
+Howrah se roz school aata tha.
+
+Kabhi section alag ho jaata tha,
+
+warna zyadatar classes mein hum teeno saath hi hote the.
+
+Aur jab saath hote the,
+
+toh mazaa poora hota tha.
+
+School ke baad tu aksar mere ghar aata tha,
+
+hum dono saath lunch karte the,
+
+phir ek saath maths tuition jaate the —
+
+aur wahan bhi padhai se zyada yaadein banti thi.
+
+Phir time badla.
+
+College alag ho gaya,
+
+tu dusre college chala gaya,
+
+aur thoda distance aa gaya beech mein.
+
+Par sach bolun toh,
+
+dil se tu kabhi door nahi hua.
+
+Aaj bhi milna itna easy nahi hota,
+
+dooriyan hain, waqt kam hai.
+
+Woh school wali ek hi bench par baithkar
+
+hasi–mazaak ab roz nahi hota.
+
+Group mein tu woh banda hai
+
+jo khud pe sabse pehle self-roast karta hai,
+
+aur phir hum sab milkar tujhe roast karte hain.
+
+Trio mein bhi,
+
+tu wahi hai jo dono se roast hota hai —
+
+par bhai,
+
+tu kabhi mind nahi karta.
+
+Hamesha sab kuch sportingly leta hai,
+
+aur wahi teri sabse badi quality hai.
+
+Hum waise bhi emotions dikhane mein weak rahe hain,
+
+pehle bhi, aur shayad aaj bhi.
+
+Par sach yeh hai —
+
+tujhe bohot miss karta hoon.
+
+Tere bina kuch adhoora sa lagta hai,
+
+jaise life ka ek piece kahin chhoot gaya ho.
+
+Pehle baatein zyada hoti thi,
+
+ab thodi kam ho gayi hain.
+
+Par bond?
+
+Woh aaj bhi utna hi strong hai.
+
+Bhai, dil se bol raha hoon —
+
+life ke liye bhi,
+
+aur personal relationships ke liye bhi,
+
+tujhe meri taraf se best of luck.
+
+Tu jo karega, jahan bhi rahega,
+
+achha hi karega.
+
+Trio kabhi poora hota hai,
+
+kabhi bikhar jaata hai,
+
+par jo saath ek baar bana ho —
+
+woh kabhi khatam nahi hota. ♾️
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-1', 'friend-2')">Next Person ➡️</button>
+        </div>
+
+        <div id="friend-2" class="screen">
+            <h2>Abhinaba Das</h2>
+            <p>Class 7 ke baad tu school se nikal gaya tha,
+
+aur kaafi time tak contact bhi nahi tha.
+
+Par jab dobara baat hui,
+
+toh tu sirf wapas nahi aaya —
+
+tu family ban gaya.
+
+School ke dinon ke woh kaand,
+
+break time mein “duty of call” khelna —
+
+woh cheezein jo sirf original trio aur tu hi jaante ho.
+
+Woh yaadein aaj bhi waise hi zinda hain.
+
+Tu hamesha se grounded banda raha hai,
+
+aur aaj bhi wahi simplicity rakhta hai.
+
+Dil ka saaf, dil ka bohot achha —
+
+aur responsibility mein,
+
+tu aur Sanandam dono ek level par khade ho.
+
+Jab tum log saath hote ho,
+
+toh tension ka koi scope nahi hota.
+
+Kuch bhi ho,
+
+lagta hai sab manage ho jaayega.
+
+Bhai, tu zindagi mein bohot struggle se guzra hai.
+
+Ek waqt aisa bhi aaya
+
+jab sab kuch bohot hi bura lag raha tha.
+
+Par tu us phase se nikla —
+
+muskaan ke saath,
+
+aur aankhon mein better future ki hope lekar.
+
+Isliye dil se kehna chahta hoon —
+
+personal life ho ya professional,
+
+tujhe meri taraf se best of luck.
+
+Tu deserve karta hai ek strong, stable aur khush future.
+
+Bhai ho toh tu jaisa —
+
+jo saath ho, toh sab theek lagta hai. ♾️🤍
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-2', 'friend-3')">Next Person ➡️</button>
+        </div>
+
+        <div id="friend-3" class="screen">
+            <h2>Arghadeep Banerjee</h2>
+            <p>Group ka Instagram influencer,
+
+thoda famous bhi hai —
+
+par hamare liye woh bas hamara dost hai.
+
+Isliye treat bhi hamesha waise hi hota hai.
+
+School ke time se saath hai,
+
+aur group ka woh banda hai
+
+jo aksar gayab ho jaata hai,
+
+aur phir achanak kisi na kisi scene ya kaand mein phansa milta hai.
+
+Sach bolun toh,
+
+kaam kabhi-kabhi thoda ulta-seedha kar deta hai,
+
+par jokes aside —
+
+bhai dil ka bohot achha insaan hai.
+
+Uske andar humanity hai,
+
+aur woh thoda different breed ka banda hai —
+
+alag soch, alag vibe.
+
+Pyaar usse kabhi properly mila nahi,
+
+na pehla pyaar, na simple wala pyaar.
+
+Shayad isi wajah se
+
+woh kabhi-kabhi zyada hi over ho jaata hai.
+
+Par haan, ek baat maan ni padegi —
+
+bhai ke paas natural rizz hai.
+
+Jo chaha, usne pull kiya —
+
+aur woh apne aap mein ek moment hai.
+
+Bhai bada insaan hai,
+
+par group mein sabse zyada
+
+gaali bhi wahi khata hai —
+
+aur wahi uski humility dikhata hai.
+
+Fame ke baad bhi
+
+woh wahi purana dost bana rehta hai.
+
+Dil se bas yahi wish hai —
+
+bhai ki personal life settle ho,
+
+aur professional life aur zyada flourish kare.
+
+Tu jo bhi karega,
+
+impact ke saath karega.
+
+Hamare liye tu hamesha wahi rahega —
+
+hamara banda. ♾️🤍
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-3', 'friend-4')">Next Person ➡️</button>
+        </div>
+
+        <div id="friend-4" class="screen">
+            <h2>Sanatan Jha</h2>
+            <p>School ka woh dost
+
+jo shuru se hi thoda zyada maar khata rehta tha —
+
+kabhi zindagi se,
+
+kabhi pyaar ke chakkar mein,
+
+kabhi ghar se,
+
+aur haan, doston ke roasts se bhi.
+
+School ki ma’ams bhi usse zyada sunati thi.
+
+Padhai mein bhai day one se weak tha,
+
+aur maanta hoon,
+
+aaj bhi struggle karta hai.
+
+College mein engineering degree ke saath
+
+kaafi backlogs chal rahe hain.
+
+Par ek baat clear hai —
+
+bhai ne kabhi haar nahi maani.
+
+Sanatan hamesha se emotional raha hai.
+
+Jo feel karta hai,
+
+woh chhupata nahi,
+
+na fake banne ki koshish karta hai.
+
+Group ke baaki ladkon ki tarah
+
+mask pehne nahi ghoomta —
+
+woh apni feelings ke saath honest hai.
+
+Zindagi mein bhai ko kaafi bully hona pada,
+
+phir bhi uska charm kabhi gaya nahi.
+
+Aaj bhi kabhi-kabhi bully hota hai,
+
+par ab woh stand leta hai —
+
+haan, mazaak ke saath hi sahi.
+
+Bully hone ke baad bhi
+
+jo muskura ke chal paata hai,
+
+aur trauma ko carry karke bhi
+
+zinda dil reh paata hai —
+
+wahi uski asli strength hai.
+
+Uske kuch traits bilkul mere jaise hain —
+
+kuch achhe,
+
+kuch thode not-so-good.
+
+Isliye shayad main samajh paata hoon
+
+woh kaise sochta hai,
+
+kaise feel karta hai.
+
+Bhai jab kuch soch leta hai,
+
+toh karke hi chhodta hai —
+
+bilkul meri tarah.
+
+Aur jab decide kar leta hai ki nahi karna,
+
+toh koi usse mana nahi paata.
+
+Confidence achha hai,
+
+kabhi-kabhi thoda overconfidence bhi ho jaata hai —
+
+par woh bhi uska hi hissa hai.
+
+Agar insaan ke taur par rate karun,
+
+toh bhai mere liye number one hai.
+
+Bas afsos yeh hai ki
+
+uski value aksar logon ko dikhti nahi,
+
+aur uski baat ko seriously nahi liya jaata.
+
+Phir bhi bhai wahi ka wahi hai —
+
+na badla, na jhootha bana.
+
+Dil se bas yahi kehna hai —
+
+bhai, baaki backlogs clear kar lega,
+
+tension mat le.
+
+Tu akela nahi hai.
+
+Poora group tere saath khada hai —
+
+aaj bhi, kal bhi.
+
+Best of luck, bhai.
+
+Tu handle kar lega. ♾️🤍
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-4', 'friend-5')">Next Person ➡️</button>
+        </div>
+
+        <div id="friend-5" class="screen">
+            <h2>Debrup Biswas</h2>
+            <p>Humse do saal chhota hai,
+
+par maturity mein kabhi kam nahi laga.
+
+Bas woh apni maturity kabhi dikhata nahi —
+
+na hi khud ko vulnerable banana chahta hai.
+
+School ke time woh junior tha,
+
+phir bhi break time mein hamesha saath ghoomta tha.
+
+Wahin se bond shuru hua.
+
+Baad mein jab usne hamare college mein admission liya,
+
+toh ek naya trio bana —
+
+main, Sanandam aur Debrup.
+
+Us time humne bohot jagah ghooma,
+
+bohot enjoy kiya,
+
+hasi–mazaak, late plans, sab kuch.
+
+Debrup ke life ka sabse bura phase
+
+school ke dinon mein aaya tha.
+
+Par bhai ne haar nahi maani.
+
+Us phase ko overcome karke
+
+woh aage badha —
+
+aur wahi uski real strength dikhata hai.
+
+Isliye shayad woh vulnerable nahi hota,
+
+kyunki woh jaanta hai
+
+agar toot gaya toh khud ko sambhalna mushkil hoga.
+
+Isliye woh hasi–mazaak mein rehna pasand karta hai,
+
+light rehna, logon ko light rakhna.
+
+Aaj college ke dinon jaisa ghoomna-phirna nahi hota,
+
+time badal gaya hai.
+
+Par woh feeling —
+
+woh bond — aaj bhi wahi hai.
+
+Uski White Hunter 350
+
+sirf pehli bike nahi hai,
+
+group ki pehli bike bhi hai —
+
+aur isliye us bike ke saath
+
+ek alag hi emotion juda hai.
+
+Debrup multi-talented hai.
+
+Musical instruments ho,
+
+ya aur bohot kuch —
+
+agar bolna shuru karun toh
+
+shayad khatam hi na ho.
+
+Isliye zyada nahi kahunga.
+
+Bas itna hi bolunga —
+
+bhai, life ki journey ke liye
+
+tujhe dil se best of luck.
+
+Tu aage bhi achha hi karega. ♾️🤍
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-5', 'friend-6')">Next Person ➡️</button>
+        </div>
+
+        <div id="friend-6" class="screen">
+            <h2>Tirthankar Mukherjee</h2>
+            <p>Bas ek saal hua hai group mein aaye hue,
+
+par bhai ne itni jaldi sabke saath ghul-mil liya
+
+jaise kab se yahin ho.
+
+Haan, maanta hoon —
+
+bhai bohot jhoot bolta hai,
+
+kabhi-kabhi toh hadh se zyada,
+
+aur pakda bhi jaata hai.
+
+Par uske bawajood,
+
+group mein uski jagah bohot naturally ban gayi hai.
+
+Bhai talented hai —
+
+photography, videography, storytelling,
+
+aur life ke almost har field ko
+
+kam se kam ek baar try kar chuka hai.
+
+Thoda mere jaisa hi hai —
+
+har cheez karne ki craving.
+
+Aur shayad isi wajah se
+
+kabhi-kabhi loneliness aa jaati hai.
+
+Stability nahi milti,
+
+samajh nahi aata ki
+
+life mein exactly karna kya hai.
+
+Sab kuch karne ke chakkar mein
+
+kuch na kar paane ka darr
+
+andar hi andar bana rehta hai.
+
+Personality aur genuineness —
+
+ek number.
+
+Cons bohot saare hain,
+
+par bhai ki ek muskaan
+
+un sab cons ko ignore karwa deti hai.
+
+Pyaar ke mamle mein bhi
+
+bhai thoda haara hua hai.
+
+Jab usse sach mein pyaar hota hai,
+
+toh log use khel kar chale jaate hain.
+
+Aur jab koi use sach mein pyaar karta hai,
+
+toh purane trauma ki wajah se
+
+bhai ko trust hi nahi hota
+
+ki koi usse genuinely pyaar kar sakta hai.
+
+Par life aise hi flow karti hai.
+
+Uski cycle
+
+hamari bohot saari conversations ki
+
+khamosh gawaah rahi hai.
+
+Bhai kaam bohot achha karta hai,
+
+par kabhi-kabhi thoda zyada lazy ho jaata hai,
+
+jiski wajah se
+
+jitna flourish kar sakta hai,
+
+utna kar nahi paata.
+
+Par mujhe poora bharosa hai —
+
+uska talent + hard work
+
+agar ek direction mein aa gaya,
+
+toh kuch bada zaroor banega.
+
+Dil se bas itna hi kehna hai —
+
+bhai, zindagi tujhe jahan bhi le jaaye,
+
+best of luck for everything that’s coming next.
+
+Tu apna raasta dhoondh lega. ♾️🤍
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-6', 'friend-7')">Next Person ➡️</button>
+        </div>
+
+        <div id="friend-7" class="screen">
+            <h2>Hemant Bhujel</h2>
+            <p>banda itna sweet
+
+ki hum use pyaar se “Nepali momo” bula lete hain.
+
+Jokes aside,
+
+Hemant genuinely dil ka bohot saaf insaan hai.
+
+Usse pehli baar mulaqat hui
+
+college exams ke time.
+
+Tab woh pehle se Sanandam ka dost tha,
+
+aur dono ek saath
+
+uski N169 bike par exam dene jaate the.
+
+Wahin se meri aur Hemant ki dosti shuru hui.
+
+Dheere-dheere bhai
+
+Kaka ki chai ki dukaan par
+
+regular aane laga,
+
+aur bina kisi effort ke
+
+group ka hissa ban gaya.
+
+Aaj bhi kaafi logon ko lagta hai
+
+ki Hemant ko sirf 3–5 mahine hue hain group mein,
+
+par feeling aisi hai
+
+jaise woh bohot time se saath ho.
+
+Bhai ke andar ek loverboy chhupa hai
+
+jise pyaar chahiye,
+
+par bahar se woh kuch bhi nahi jatata.
+
+Breakup ke baare mein bhi
+
+usne zyada kuch nahi bola —
+
+apni baatein aur feelings
+
+andar hi daba ke rakhta hai.
+
+Hemant vulnerable hona nahi chahta.
+
+Woh emotional hai,
+
+par shayad dikhana nahi aata
+
+ya dikhana nahi chahta.
+
+Aur sach bhi yahi hai —
+
+hum log saath de sakte hain,
+
+par jo pain hai,
+
+use wahi samajh paata hai jo use jee raha hota hai.
+
+Par jab Hemant saath hota hai,
+
+toh ek bhi moment dull nahi hota.
+
+Hamesha hasi-mazaak,
+
+aur uske one-liners
+
+sabko instantly fan bana dete hain.
+
+Bhai hamesha ek call ki doori par hota hai.
+
+Aur bas itna kehna hai —
+
+jab bhi lage,
+
+baat share kar lena.
+
+Dil halka lagega.
+
+Aur haan bhai,
+
+GMAT exam aur supply exam ke liye
+
+dil se all the best.
+
+Tension mat le —
+
+tere dost yahin hain, hamesha. ♾️🤍
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-7', 'friend-8')">Next Person ➡️</button>
+        </div>
+
+        <div id="friend-8" class="screen">
+            <h2>Sraddha Singh</h2>
+            <p>Humse age mein teen saal chhoti,
+
+par baaton mein kabhi chhoti nahi.
+
+School ki junior,
+
+aur dono ek hi Ruby House se.
+
+Usse jaante hue saat saal se zyada ho gaye,
+
+par properly samajhna shayad
+
+pichhle 4–5 saalon mein hua.
+
+Kab woh group ka part bani,
+
+aur kab core member ban gayi —
+
+sach kahoon toh yaad hi nahi.
+
+Kyuki woh kabhi “outside” lagi hi nahi.
+
+Sraddha adorable hai, cute hai,
+
+aur group ki official “chhoti don”.
+
+Pura group ko sar pe utha ke rakhti hai.
+
+Sabse badi headache…
+
+par jokes aside —
+
+bohot hi acchi ladki hai.
+
+Half independent, hardworking,
+
+aur talent ke baare mein honestly
+
+zyada bolna bekaar hai.
+
+Words usko describe nahi kar sakte.
+
+She is genuinely multi-talented,
+
+aur jo bhi karti hai, confidence ke saath karti hai.
+
+Woh group ki best additions mein se ek hai.
+
+Uske aane se hum sabne,
+
+aur specially maine,
+
+bohot kuch seekha — emotionally.
+
+Sach bolun toh,
+
+uske aane se pehle main alag tha,
+
+aur aaj alag hoon.
+
+“Before & After” ka difference real hai,
+
+sirf isliye kyuki maine usse
+
+bohot kuch seekha,
+
+bina consciously seekhne ki koshish kiye.
+
+Haan, hum usko bohot roast karte hain,
+
+ragebait bhi full chalta hai.
+
+Kabhi-kabhi mera bad mood ka shikaar bhi ban jaati hai,
+
+aur gussa bhi uspar nikal jaata hai.
+
+Par usne kabhi bhi
+
+us baat ko unnecessarily bada nahi banaya.
+
+Uske achievements par
+
+shayad maine kabhi openly
+
+utna excitement show nahi kiya.
+
+Par ek baat bilkul clear hai —
+
+main uspar bohot proud hoon.
+
+Main emotions dikhane mein perfect nahi hoon,
+
+par haan, improve karne ki koshish zaroor kar raha hoon.
+
+Zyada nahi likhunga,
+
+warna yeh kabhi khatam nahi hoga.
+
+Bas itna hi —
+
+Sraddha, dil se
+
+best of luck for your personal & professional life.
+
+Tu aur zyada grow kare, aur flourish kare.
+
+Aur haan,
+
+jab bhi zaroorat pade — I’m always here. ♾️🤍
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-8', 'friend-9')">Next Person ➡️</button>
+        </div>
+
+        <div id="friend-9" class="screen">
+            <h2>Sanandam Bose</h2>
+            <p>Kuch log khoon se nahi, dil se family hote hain.
+
+Aur Sanandam Bose, tu unmein se sabse khaas hai.
+
+School ke dinon se lekar aaj tak, humne sirf time nahi guzara —
+
+humne zindagi share ki hai.
+
+Hasi, struggle, pagalpan, sapne — sab kuch saath jiya hai.
+
+Tu hamesha group ka sabse responsible banda raha hai,
+
+woh jo bina bole sabko sambhal leta hai.
+
+Tu group ka core hai — jo sabko jod ke rakhta hai,
+
+jo har ek ke liye khada rehta hai.
+
+Tu sirf mera best friend nahi hai,
+
+tu woh insaan hai jise sab pyaar karte hain,
+
+kyunki tu pyaar dena jaanta hai.
+
+Sach kahoon toh,
+
+mujhe Kaka ka dukaan ki shaam wali chai bohot miss hogi,
+
+woh roz ki baatein, woh hasi,
+
+aur bike rides jo bina kisi plan ke nikal jaati thi.
+
+Yaad hai,
+
+main tab se tera pillion hoon
+
+jab tu cycle chalata tha.
+
+Aaj tu bike itni achhi chala leta hai,
+
+par main abhi bhi wahi hoon —
+
+tera pillion, tera saathi.
+
+Woh journey sirf roads ki nahi thi,
+
+woh saath chalne ki aadat thi,
+
+jo har mod par aur strong hoti gayi.
+
+Aur har phase mein,
+
+tu hamesha mere saath khada raha —
+
+bina sawaal, bina shart.
+
+Ab tu shift ho raha hai,
+
+aur thoda sa dil bhi bhaari hai.
+
+Par bhai, dil se bol raha hoon —
+
+jo bhi karega, jahan bhi jaayega,
+
+tu kuch na kuch zaroor kar lega.
+
+Tera future bright hai,
+
+aur tujhe uske liye meri taraf se sirf best wishes hain.
+
+Tu duniya deserve karta hai, bhai —
+
+kyunki tu khud ek poori duniya jaisa hai. 🌍❤️
+
+Aaj Valentine’s Day hai, aur main sirf yahi kehna chahta hoon:
+
+Mera chosen family meri strength hai.
+
+Aur tu, Sanandam, hamesha uski jaan rahega.
+
+Doori sirf jagah badalti hai, rishta nahi.
+
+Tu jahan bhi rahega, mera bhai wahi rahega.
+
+Aur jab bhi zindagi bhaari lage,
+
+yaad rakhna — yahan koi hai jo hamesha tera intezaar karega. 🤍
+
+
+
+Love you, bhai.
+
+Always. ♾️
+</p>
+            <button class="nav-btn" onclick="nextScreen('friend-9', 'screen-ending')">Finish ➡️</button>
+        </div>
+
+        <div id="screen-ending" class="screen">
+            <h1>Love You Guys!</h1>
+            <p>Valentine's Day isn't just for couples, it's for the people who make life fun. Thanks for being the best group of friends anyone could ask for.
+
+---
+
+**Happy Valentine’s Day to My Chosen Family ❤️**
+
+Some bonds are not written in blood,
+they’re written in time, trust, and togetherness.
+
+From school days to grown-up dreams,
+we’ve walked a long road —
+sharing laughter, silence, chaos, and hope.
+
+A family like this survives because
+someone holds everyone together,
+someone becomes the calm, the strength, the glue.
+And in our story, that presence matters more than words.
+
+This group isn’t just friends —
+it’s home.
+A place where responsibility meets love,
+and loyalty turns into forever.
+
+Today isn’t about roses or couples.
+It’s about **us** —
+the people who chose each other.
+
+To my chosen family:
+you deserve the world,
+because you’ve been mine. 🌍❤️
+
+Forever bonded.
+Forever grateful. ♾️
+</p>
+            <p>Stay crazy, stay <i>neshakhor</i> (jk) 😂</p>
+            <button onclick="nextScreen('screen-ending', 'screen-link')">One Last Surprise 🎁</button>
+        </div>
+
+        <div id="screen-link" class="screen">
+            <h1>Here's the Link!</h1>
+            <p>Tap the button below 👇</p>
+            
+            <a href="https://youtu.be/hY0PVNq7iWA" class="big-link-btn" target="_blank" onclick="stopMusic()">Open Surprise</a>
+            
+            <br><br>
+            <p style="font-size: 0.8rem; opacity: 0.7;">(Refresh to start over)</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // 1. Sparkle Effect
+        document.addEventListener('mousemove', function(e) {
+            let body = document.querySelector('body');
+            let heart = document.createElement('span');
+            heart.classList.add('sparkle');
+            let colors = ['❤️', '💖', '💝', '💕']; 
+            let randomIcon = colors[Math.floor(Math.random() * colors.length)];
+            heart.innerText = randomIcon;
+            let x = e.offsetX;
+            let y = e.offsetY;
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            let size = Math.random() * 20;
+            heart.style.fontSize = 10 + size + 'px';
+            body.appendChild(heart);
+            setTimeout(function() { heart.remove(); }, 1000);
+        });
+
+        // 2. Audio Control
+        const audio = document.getElementById("bg-music");
+
+        function startExperience() {
+            audio.play().catch(error => { console.log("Autoplay prevented"); });
+            nextScreen('screen-disclaimer', 'screen-welcome');
+        }
+
+        function stopMusic() {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+
+        // 3. Navigation
+        let attemptCount = 0;
+        const correctPassword = "neshakhor"; 
+
+        function nextScreen(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.toLowerCase().trim();
+            const errorMsg = document.getElementById('error-msg');
+            const hintBox = document.getElementById('hint-box');
+
+            if (input === correctPassword) {
+                errorMsg.style.display = 'none';
+                nextScreen('screen-login', 'screen-intro');
+            } else {
+                attemptCount++;
+                errorMsg.style.display = 'block';
+                const inputField = document.getElementById('password-input');
+                inputField.style.borderColor = 'red';
+                setTimeout(() => { inputField.style.borderColor = '#ffccd5'; }, 300);
+                if (attemptCount >= 3) { hintBox.style.display = 'block'; }
+            }
+        }
+    </script>
+</body>
+</html>
